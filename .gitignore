@@ -1,0 +1,59 @@
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+
+# Databases and database artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.db-journal
+*.backup
+*.bak
+
+# Uploaded and migrated content
+backend/uploads/
+**/uploads/
+**/migration-manifest*
+**/*migration*manifest*.json
+**/*-manifest.json
+
+# Credential exports and secret temporary files
+**/*credentials*.json
+**/*password*.json
+**/*pre-enrollment*.json
+**/*pre-enrollment*.csv
+**/*reset*.json
+**/*secret*.json
+**/.secrets/
+
+# Runtime, logs and temporary files
+*.log
+logs/
+.cache/
+tmp/
+temp/
+*.tmp
+*.pid
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
