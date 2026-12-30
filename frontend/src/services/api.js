@@ -1,4 +1,6 @@
-const API_ORIGIN = import.meta.env.VITE_API_URL || `${window.location.protocol}//${window.location.hostname}:5000`;
+const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API_ORIGIN = import.meta.env.VITE_API_URL ||
+    (isLocalDevelopment ? `${window.location.protocol}//${window.location.hostname}:5000` : '');
 const BASE_URL = `${API_ORIGIN}/api`;
 
 const readResponse = async (response) => {

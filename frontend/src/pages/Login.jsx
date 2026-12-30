@@ -48,10 +48,9 @@ function Login() {
         setError('');
 
         try {
+            const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
             const apiOrigin = import.meta.env.VITE_API_URL ||
-                (['localhost', '127.0.0.1'].includes(window.location.hostname)
-                    ? `${window.location.protocol}//${window.location.hostname}:5000`
-                    : window.location.origin);
+                (isLocalDevelopment ? `${window.location.protocol}//${window.location.hostname}:5000` : '');
             const res = await fetch(`${apiOrigin}/api/auth/admin/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
