@@ -18,22 +18,33 @@ const generateOrderNumber = async () => {
     return Number.isSafeInteger(sequence) ? Math.max(highest, sequence) : highest;
   }, 0);
 
-  try {
-    await Counter.findOneAndUpdate(
-      { _id: counterId },
-      { $setOnInsert: { sequence: highestExistingSequence } },
-      { upsert: true, new: false }
-    );
-  } catch (error) {
-    if (error.code !== 11000) throw error;
-  }
-
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const counter = await Counter.findOneAndUpdate(
       { _id: counterId },
-      { $inc: { sequence: 1 } },
-      { new: true }
+      [
+        {
+          $set: {
+            sequence: {
+              $add: [
+                {
+                  $max: [
+                    { $ifNull: ['$sequence', 0] },
+                    highestExistingSequence
+                  ]
+                },
+                1
+              ]
+            }
+          }
+        }
+      ],
+      { upsert: true, new: true, updatePipeline: true }
     );
+
+    if (!counter) {
+      throw new Error(`Unable to initialize or increment the order counter ${counterId}`);
+    }
+
     const orderNumber = `${prefix}${String(counter.sequence).padStart(3, '0')}`;
     if (!await Order.exists({ orderNumber })) {
       return orderNumber;
